@@ -46,7 +46,7 @@ public class FortuneServer {
             System.out.println("Comando recebido: " + request);
             String response = processCommand(request);
             
-            // Envia a resposta de volta para o cliente
+            
             out.println(response);
 
         } catch (Exception e) {
@@ -55,7 +55,7 @@ public class FortuneServer {
             try {
                 clientSocket.close();
             } catch (Exception e) {
-                // Ignora falhas no fechamento
+                System.err.println("Erro ao fechar conexão com cliente: " + e.getMessage());
             }
         }
     }
@@ -63,7 +63,7 @@ public class FortuneServer {
     private static synchronized String processCommand(String request) {
         request = request.trim();
 
-        // 1. GET-FORTUNE
+        // GET-FORTUNE
         if (request.equals("GET-FORTUNE")) {
             if (fortunes.isEmpty()) {
                 return "ERRO: Nenhuma frase disponível no momento.";
@@ -72,7 +72,7 @@ public class FortuneServer {
             return "FORTUNE: " + fortunes.get(index);
         }
 
-        // 2. LST-FORTUNE
+        // LST-FORTUNE
         if (request.equals("LST-FORTUNE")) {
             if (fortunes.isEmpty()) {
                 return "ERRO: Banco de dados vazio.";
@@ -84,7 +84,7 @@ public class FortuneServer {
             return sb.toString().trim(); // Remove a última quebra de linha
         }
 
-        // 3. ADD-FORTUNE <frase>
+        // ADD-FORTUNE <frase>
         if (request.startsWith("ADD-FORTUNE ")) {
             String newFortune = request.substring("ADD-FORTUNE ".length()).trim();
             if (newFortune.isEmpty()) {
@@ -94,7 +94,7 @@ public class FortuneServer {
             return "OK: Frase adicionada com sucesso no índice " + (fortunes.size() - 1) + ".";
         }
 
-        // 4. UPD-FORTUNE <id> <nova_frase>
+        // UPD-FORTUNE <id> <nova_frase>
         if (request.startsWith("UPD-FORTUNE ")) {
             try {
                 // Remove o comando e divide os parâmetros por espaço
