@@ -27,7 +27,6 @@ public class FortuneServer {
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("Cliente conectado: " + clientSocket.getRemoteSocketAddress());
 
-                // Processa a requisição do cliente em uma thread separada (opcional, mas boa prática)
                 handleClient(clientSocket);
             }
         } catch (Exception e) {

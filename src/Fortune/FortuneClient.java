@@ -42,7 +42,7 @@ public class FortuneClient {
                 // Envia o comando para o servidor
                 out.println(command);
 
-                // Lê a resposta (pode conter múltiplas linhas, como no LST-FORTUNE)
+                // Lê a resposta
                 String line;
                 System.out.println("\n--- Resposta do Servidor ---");
                 while ((line = in.readLine()) != null) {
